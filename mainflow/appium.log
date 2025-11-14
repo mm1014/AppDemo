@@ -1,0 +1,10 @@
+2023-11-06 16:17:49,516 - appium_logger - DEBUG - Debug message
+2023-11-06 16:17:49,517 - appium_logger - INFO - Info message
+2023-11-06 16:17:49,517 - appium_logger - WARNING - Warning message
+2023-11-06 16:17:49,517 - appium_logger - ERROR - Error message
+2023-11-06 16:17:49,517 - appium_logger - CRITICAL - Critical message
+2023-11-06 16:25:31,241 - appium_logger - DEBUG - Debug message
+2023-11-06 16:25:31,241 - appium_logger - INFO - Info message
+2023-11-06 16:25:31,241 - appium_logger - WARNING - Warning message
+2023-11-06 16:25:31,241 - appium_logger - ERROR - Error message
+2023-11-06 16:25:31,241 - appium_logger - CRITICAL - Critical message
