@@ -498,7 +498,7 @@ class Base(BaseFindElement, MobileOperation, Assert):
                 time.sleep(2)
                 # 调用图像处理类image_processing,每执行一个步骤就截一张图
                 obj_pic = ImageProcessing(self.driver)
-                obj_pic.screenshot('../main/pic/')
+                obj_pic.screenshot('../pic/')
                 #obj_pic.screenshot('/AppDemo/pic/')
                 # 最后一张截图路径
                 Base.report_pic_data.append(ImageProcessing.screenshot_path)

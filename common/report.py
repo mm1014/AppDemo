@@ -27,6 +27,10 @@ def path_conversion(relative_paths_list):
     relative_paths_list_new = []
     for path in absolute_paths:
         absolute_path = os.path.abspath(path)
+        # 检查文件是否存在
+        if not os.path.exists(absolute_path):
+            print(f"警告: 文件不存在: {absolute_path}")
+            continue
         relative_paths_list_new.append(absolute_path.replace('/', '\\'))
 
     return relative_paths_list_new
@@ -43,6 +47,7 @@ class Report:
         self.app.screen_updating = False
         self.wb = self.app.books.add()
         self.sheet = self.wb.sheets.add('测试报告')
+        self.picture_counter = 0  # 添加图片计数器
 
     def read_cell(self, cell):
         """读取Excel数据"""
@@ -52,10 +57,23 @@ class Report:
         """写入Excel数据"""
         self.sheet.range(cell).value = value
 
-    def insert_picture(self, cell, img_path, name, width, height):  #插入图片只需要左边，上边，以及宽高
+    def insert_picture(self, cell, img_path, width, height):
         """Excel插入图片"""
-        return self.sheet.pictures.add(img_path, name=name, left=self.sheet.range(cell).left,
-                                       top=self.sheet.range(cell).top, width=width, height=height)
+        try:
+            # 生成唯一的图片名称
+            self.picture_counter += 1
+            name = f'picture_{self.picture_counter}'
+            
+            # 检查图片文件是否存在
+            if not os.path.exists(img_path):
+                print(f"错误: 图片文件不存在: {img_path}")
+                return None
+                
+            return self.sheet.pictures.add(img_path, name=name, left=self.sheet.range(cell).left,
+                                           top=self.sheet.range(cell).top, width=width, height=height)
+        except Exception as e:
+            print(f"插入图片失败: {e}, 图片路径: {img_path}")
+            return None
 
     def close(self):
         self.wb.save(self.report_path)
@@ -126,22 +144,24 @@ class Report:
         # 截图标题
         class_obj.write_cell(('A{}'.format(s-1)), '最后三个步骤截图：')
         class_obj.sheet.range(('A{}'.format(s-1))).api.Font.Bold = True
-        # 插入最后三张图
-        if len(Base.report_step_num) >= 3:
-            pic_path_list = path_conversion(Base.report_pic_data)
-            class_obj.insert_picture(('A{}'.format(s)), pic_path_list[-3], 'AA', 150, 267)
-            class_obj.insert_picture(('D{}'.format(s)), pic_path_list[-2], 'BB', 150, 267)
-            class_obj.insert_picture(('G{}'.format(s)), pic_path_list[-1], 'CC', 150, 267)
+        
+        # 获取图片路径列表
+        pic_path_list = path_conversion(Base.report_pic_data)
+        
+        # 只处理实际存在的图片
+        valid_pic_paths = [path for path in pic_path_list if os.path.exists(path)]
+        
+        if not valid_pic_paths:
+            class_obj.write_cell(('A{}'.format(s)), '无有效截图数据')
+            return
 
-        elif len(Base.report_step_num) == 2:
-            pic_path_list = path_conversion(Base.report_pic_data)
-            class_obj.insert_picture(('A{}'.format(s)), pic_path_list[-3], 'AA', 150, 267)
-            class_obj.insert_picture(('D{}'.format(s)), pic_path_list[-2], 'BB', 150, 267)
-
-        elif len(Base.report_step_num) == 1:
-            pic_path_list = path_conversion(Base.report_pic_data)
-            class_obj.insert_picture(('A{}'.format(s)), pic_path_list[-3], 'AA', 150, 267)
-
-        else:
-            class_obj.write_cell(('A{}'.format(s)), '无截图数据')
-
+        # 插入最后三张有效的图片
+        if len(valid_pic_paths) >= 3:
+            class_obj.insert_picture(('A{}'.format(s)), valid_pic_paths[-3], 150, 267)
+            class_obj.insert_picture(('D{}'.format(s)), valid_pic_paths[-2], 150, 267)
+            class_obj.insert_picture(('G{}'.format(s)), valid_pic_paths[-1], 150, 267)
+        elif len(valid_pic_paths) == 2:
+            class_obj.insert_picture(('A{}'.format(s)), valid_pic_paths[-2], 150, 267)
+            class_obj.insert_picture(('D{}'.format(s)), valid_pic_paths[-1], 150, 267)
+        elif len(valid_pic_paths) == 1:
+            class_obj.insert_picture(('A{}'.format(s)), valid_pic_paths[-1], 150, 267)

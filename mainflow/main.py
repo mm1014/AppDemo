@@ -51,14 +51,12 @@ class AppTest:
         # 打印日志
         print('加载日志信息模块')  # 打印控制台信息
         obj_logger = AppiumLogger('../log/appium.log')
-        #obj_logger = AppiumLogger('/AppDemo/log/appium.log')
         obj_logger.log('info', '开始执行自动化脚本')
 
         # 执行APP自动化前清除掉上次的截图
         print('加载截图模块')  # 打印控制台信息
         obj_del_pic = ImageProcessing(self.driver)
         obj_del_pic.del_pic('../pic/')
-        #obj_del_pic.del_pic('/AppDemo/pic/')
 
         # 生成测试报告
         print('创建Excel测试报告中，写入基础信息，请稍后……')
