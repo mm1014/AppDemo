@@ -122,20 +122,22 @@ class MobileOperation:
                     print('提醒：当前电脑环境为中文输入法，输入英文字符最后有可能会被换行，注意检查')
 
     @staticmethod
-    def keyboard_entry_chinese(text, delay=0.1):
+    def keyboard_entry_chinese(text, delay=0.3):
         """支持中文，发送给APP，备注输入焦点比较指定的APP上"""
         text_num = len(text)
         key_board = Controller()
         for char in text:
+            time.sleep(delay)
+            print(char)
             text_num = text_num - 1
-            if char in ['，', '。', '？', '！', '：', '；', '、']:
-                # 如果是中文标点，则需要先输入一个空格再输入标点
-                key_board.press(Key.space)
-                key_board.release(Key.space)
-                time.sleep(delay)
-                if is_chinese_input_method() and text_num == 0:
-                    keyboard.press_and_release('enter')
-                    print('提醒：当前电脑环境为中文输入法，输入英文字符最后有可能会被换行，注意检查')
+            # if char in ['，', '。', '？', '！', '：', '；', '、']:
+            #     # 如果是中文标点，则需要先输入一个空格再输入标点
+            #     key_board.press(Key.space)
+            #     key_board.release(Key.space)
+            #     time.sleep(delay)
+            #     if is_chinese_input_method() and text_num == 0:
+            #         keyboard.press_and_release('enter')
+            #         print('提醒：当前电脑环境为中文输入法，输入英文字符最后有可能会被换行，注意检查')
             key_board.press(char)
             key_board.release(char)
             time.sleep(delay)

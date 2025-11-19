@@ -48,7 +48,7 @@ class ImageProcessing:
         if show_screenshots:
             # 目标图片名字
             #target_pic_path_name = "/AppDemo/target_pic/" + pic_name
-            target_pic_path_name = "../main/target_pic/" + pic_name
+            target_pic_path_name = "../target_pic/" + pic_name
             print('查找的目标图片资源：' + target_pic_path_name)
             # 打开目标图片
             image = Image.open(target_pic_path_name)
@@ -100,7 +100,7 @@ class ImageProcessing:
         else:
             # 目标图片名字
             #target_pic_path_name = "/AppDemo/target_pic/" + pic_name
-            target_pic_path_name = "../main/target_pic/" + pic_name
+            target_pic_path_name = "../target_pic/" + pic_name
             print('查找的目标图片资源：' + target_pic_path_name)
             # 打开目标图片
             image = Image.open(target_pic_path_name)
