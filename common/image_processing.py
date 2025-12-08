@@ -35,7 +35,7 @@ class ImageProcessing:
         return random_name
 
     def screenshot(self, screenshot_path):
-        """图像截取  screenshot_path：图像保存位置+名称，例如get_screenshot_as_file("/AppDemo/pic/")"""
+        """图像截取  screenshot_path：图像保存位置+名称，例如get_screenshot_as_file("../pic/")"""
         ImageProcessing.screenshot_path = screenshot_path + self.generate_random_name(2)
         return self.driver.get_screenshot_as_file(ImageProcessing.screenshot_path)
 
@@ -47,7 +47,6 @@ class ImageProcessing:
                 show_screenshots = True
         if show_screenshots:
             # 目标图片名字
-            #target_pic_path_name = "/AppDemo/target_pic/" + pic_name
             target_pic_path_name = "../target_pic/" + pic_name
             print('查找的目标图片资源：' + target_pic_path_name)
             # 打开目标图片
@@ -99,7 +98,6 @@ class ImageProcessing:
 
         else:
             # 目标图片名字
-            #target_pic_path_name = "/AppDemo/target_pic/" + pic_name
             target_pic_path_name = "../target_pic/" + pic_name
             print('查找的目标图片资源：' + target_pic_path_name)
             # 打开目标图片

@@ -1,7 +1,6 @@
 # 导入xlwings，并起一个别名 xw，方便操作
 import xlwings as xw
 
-# ADDRESS = '../testcase/任务管理.xlsx'
 ADDRESS = '../testcase/任务管理.xlsx'
 SHEET = '任务管理'
 
@@ -23,7 +22,6 @@ def throw_error(str_error):  #创建error的Excel文档
     sht.range('A2').value = str_error
     # 3.3 保存新建的工作簿，并起一个名字
     wb.save('../testcase/error.xlsx')
-    #wb.save('/AppDemo/testcase/error.xlsx')
     # 4、关闭工作簿
     wb.close()
     # 5、程序运行结束，退出Excel程序
@@ -73,13 +71,11 @@ def read_module_data(str1, nstr):
         # 多个列表
         if is_nested_list(task_list):
             for x in task_list:
-                # address = '../testcase/' + x[1] + '.xlsx'
                 address = '../testcase/' + x[1] + '.xlsx'
                 module_name = x[2]
                 read_module_list.append(read_use_task(str1, nstr, address, module_name))
                 print('加载用例数据', x[1], ':',  read_module_list)  # 打印控制台信息
         else:
-            # address = '/testcase/' + task_list[1] + '.xlsx'
             address = '../testcase/' + task_list[1] + '.xlsx'
             module_name = task_list[2]
             read_module_list.append(read_use_task(str1, nstr, address, module_name))

@@ -37,30 +37,3 @@ class Network:
             raise Exception('Error: {}'.format(response.status_code))
         return response.json()
 
-
-# if __name__ == '__main__':
-#     # UAT环境登录/请求测试
-#     client = Network("https://luatapi.midea.com")
-#     # 发送POST请求，获取登录taken
-#     data = {"account": "oujb7", "secrectKey": "ou-43882@@"}
-#     response = client.post("/api-auth/ssoLogin", data=data)
-#     accessToken = response['data']['accessToken']
-#     headers = {
-#         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
-#                       'Chrome/58.0.3029.110 Safari/537.36',
-#         'Accept-Language': 'en-US,en;q=0.5',
-#         'Accept-Encoding': 'gzip, deflate, br',
-#         'Connection': 'keep-alive',
-#         'Content-Type': 'application/json',
-#         'accessToken': accessToken
-#     }
-#     # 发送GET请求
-#     response = client.get("/api-wms/basic/whCustomConfigs/list?customerName=&whName=&customerCode=E0100906&whCode"
-#                           "=L0009&pageNo=1&pageSize=10&orderBy=createTime&orderByType=DESC", headers=headers)
-#     print(response)
-
-    # # UAT环境推鹊桥测试地址：https://luatapi.midea.com/bop/T201904230000000014/gwmsApi/ittempResult
-    # client = Network("https://luatapi.midea.com")
-    # # 发送POST请求
-    # data = {"account": "oujb7", "secrectKey": "ou-43882@@", 'AAA': 'BBB', 'ccc': 'DDD'}
-    # response = client.post("/bop/T201904230000000014/gwmsApi/ittempResult", data=data)

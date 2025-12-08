@@ -40,7 +40,6 @@ class Report:
     """自动生成测试报告"""
 
     def __init__(self):
-        #self.report_path = '/AppDemo/reports/' + generate_random_report_name()
         self.report_path = '../reports/' + generate_random_report_name()
         self.app = xw.App(visible=False, add_book=False)
         self.app.display_alerts = False

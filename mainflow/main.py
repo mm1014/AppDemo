@@ -20,7 +20,7 @@ class AppTest:
             'platformName': platformName,  # 系统（Android/ios）
             'platformVersion': platformVersion,  # 系统的版本
             'appPackage': appPackage,  # 启动的APP的名称-包名
-            'appActivity': appActivity,  # 启动的APP的哪个界面-机电测试RF app
+            'appActivity': appActivity,  # 启动的APP的哪个界面
             "noReset": True,  # 不重置应用状态（避免重装）
         }
 

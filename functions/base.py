@@ -61,7 +61,6 @@ class Base(BaseFindElement, MobileOperation, Assert):
 
             # 打印日志
             obj_logger_base = AppiumLogger('../log/appium.log')
-            #obj_logger_base = AppiumLogger('/AppDemo/log/appium.log')
             obj_logger_base.log('info', '加载EXCEL数据')
 
             # 强制等待模拟器组件显示后再截图
@@ -69,7 +68,6 @@ class Base(BaseFindElement, MobileOperation, Assert):
             # 调用图像处理类image_processing,每执行一个步骤就截一张图
             obj_pic = ImageProcessing(self.driver)
             obj_pic.screenshot('../pic/')
-            #obj_pic.screenshot('/AppDemo/pic/')
             # 截图路径
             Base.report_pic_data.append(ImageProcessing.screenshot_path)
 
@@ -499,7 +497,6 @@ class Base(BaseFindElement, MobileOperation, Assert):
                 # 调用图像处理类image_processing,每执行一个步骤就截一张图
                 obj_pic = ImageProcessing(self.driver)
                 obj_pic.screenshot('../pic/')
-                #obj_pic.screenshot('/AppDemo/pic/')
                 # 最后一张截图路径
                 Base.report_pic_data.append(ImageProcessing.screenshot_path)
 
